@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- The dev console: monitoring and governance of the gym app (src/dev/main.js). Nothing in the app links here;
+       only the admin and the mods get in, and the database checks it on every call. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Dev console</title>
+  <link rel="icon" href="assets/app-192.png">
+  <meta name="theme-color" content="#07090b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=VT323&display=swap">
+  <link rel="stylesheet" href="dev.css?v=2">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="dev"><main class="dev-door"><div class="dev-door-card"><p class="muted">Loading…</p></div></main></div>
+  <script type="module" src="src/dev/main.js?v=2"></script>
+</body>
+</html>

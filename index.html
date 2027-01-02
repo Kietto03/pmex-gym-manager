@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-style="switch" data-theme="light" data-accent="red">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="description" content="Gym manager for Pokémon Masters EX: members, sync pairs, Pasio Tower and Gym Battle run logs.">
+  <title>PMEX Gym Manager</title>
+  <link rel="icon" href="https://pomasters.github.io/SyncPairsTracker/images/icon_masterex.png">
+  <!-- installable: the same app as chat.html (it opens on the chat, the gym one tap away) -->
+  <link rel="manifest" href="chat.webmanifest">
+  <meta name="theme-color" content="#e8453c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gym Chat">
+  <link rel="apple-touch-icon" href="assets/app-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    // Same logic as src/appearance.js, run before the first paint
+    (function () {
+      var g = function (k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+      var r = document.documentElement, style = g('gym-style', 'switch'), mode = g('gym-theme', 'auto');
+      r.dataset.style = style;
+      r.dataset.accent = g('gym-accent', 'red'); r.dataset.gb = g('gym-gb', 'green');
+      r.dataset.theme = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      r.lang = g('gym-lang', 'en');
+      var fonts = { switch: 'family=Nunito:wght@500;600;700;800;900', ds: 'family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@500;600;700;800;900',
+        gameboy: 'family=VT323&family=Chakra+Petch:wght@400;500;600;700&family=DotGothic16',
+        studio: 'family=Hanken+Grotesk:wght@400..800' };
+      document.write('<link id="style-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?' + (fonts[style] || fonts.switch) + '&display=swap">');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2e1bc44a">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span id="brand-mascot"></span>
+      <span id="brand-name">Gym Manager</span>
+      <span id="demo-flag" class="demo-flag" hidden>Demo</span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Sections"></nav>
+    <div class="top-right">
+      <a id="chat-link" class="chat-link" href="#/chat" hidden></a>
+      <span id="userbox"></span>
+      <button id="install-link" class="icon-btn install-link" type="button" data-push-install hidden></button>
+      <a id="settings-link" class="icon-btn" href="#/settings" aria-label="Settings"></a>
+    </div>
+    <nav id="subnav" class="subnav" aria-label="Pages" hidden></nav>
+  </header>
+
+  <main id="view" class="view"><p class="muted loading">Loading…</p></main>
+  <div id="companion" class="companion" hidden></div>
+  <div id="toast" class="toast-stack" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    Sync pair data &amp; icons: <a href="https://pomasters.github.io/SyncPairsTracker/" target="_blank" rel="noopener">PoMasters Sync Pairs Tracker</a> ·
+    Gym Battle data &amp; sprites: <a id="dex-link" href="https://kietto03.github.io/pmex-supez-dex/" target="_blank" rel="noopener">PMEX Dex</a> ·
+    Fan project, not affiliated with Nintendo, DeNA or The Pokémon Company.
+  </footer>
+
+  <!--importmap--><script type="importmap">{"imports":{"./src/acquisition.js":"./src/acquisition.js?v=2e1bc44a","./src/api.js":"./src/api.js?v=2e1bc44a","./src/appearance.js":"./src/appearance.js?v=2e1bc44a","./src/art.js":"./src/art.js?v=2e1bc44a","./src/availability.js":"./src/availability.js?v=2e1bc44a","./src/catalog.js":"./src/catalog.js?v=2e1bc44a","./src/chat.js":"./src/chat.js?v=2e1bc44a","./src/circuits.js":"./src/circuits.js?v=2e1bc44a","./src/core.js":"./src/core.js?v=2e1bc44a","./src/demo.js":"./src/demo.js?v=2e1bc44a","./src/demochat.js":"./src/demochat.js?v=2e1bc44a","./src/dev/flows.js":"./src/dev/flows.js?v=2e1bc44a","./src/dev/gov.js":"./src/dev/gov.js?v=2e1bc44a","./src/dev/main.js":"./src/dev/main.js?v=2e1bc44a","./src/dev/monitor.js":"./src/dev/monitor.js?v=2e1bc44a","./src/dev/pix.js":"./src/dev/pix.js?v=2e1bc44a","./src/dialog.js":"./src/dialog.js?v=2e1bc44a","./src/forms.js":"./src/forms.js?v=2e1bc44a","./src/freshness.js":"./src/freshness.js?v=2e1bc44a","./src/gems.js":"./src/gems.js?v=2e1bc44a","./src/grid.js":"./src/grid.js?v=2e1bc44a","./src/gridimage.js":"./src/gridimage.js?v=2e1bc44a","./src/i18n.js":"./src/i18n.js?v=2e1bc44a","./src/icons.js":"./src/icons.js?v=2e1bc44a","./src/imageshare.js":"./src/imageshare.js?v=2e1bc44a","./src/lang/es.js":"./src/lang/es.js?v=2e1bc44a","./src/lang/ja.js":"./src/lang/ja.js?v=2e1bc44a","./src/lang/pt.js":"./src/lang/pt.js?v=2e1bc44a","./src/lang/vi.js":"./src/lang/vi.js?v=2e1bc44a","./src/live.js":"./src/live.js?v=2e1bc44a","./src/main.js":"./src/main.js?v=2e1bc44a","./src/mascot.js":"./src/mascot.js?v=2e1bc44a","./src/moves.js":"./src/moves.js?v=2e1bc44a","./src/pages/articles.js":"./src/pages/articles.js?v=2e1bc44a","./src/pages/chat.js":"./src/pages/chat.js?v=2e1bc44a","./src/pages/clears.js":"./src/pages/clears.js?v=2e1bc44a","./src/pages/free.js":"./src/pages/free.js?v=2e1bc44a","./src/pages/freshness.js":"./src/pages/freshness.js?v=2e1bc44a","./src/pages/gemsextra.js":"./src/pages/gemsextra.js?v=2e1bc44a","./src/pages/gemspage.js":"./src/pages/gemspage.js?v=2e1bc44a","./src/pages/gridpage.js":"./src/pages/gridpage.js?v=2e1bc44a","./src/pages/info.js":"./src/pages/info.js?v=2e1bc44a","./src/pages/lodge.js":"./src/pages/lodge.js?v=2e1bc44a","./src/pages/resources.js":"./src/pages/resources.js?v=2e1bc44a","./src/pages/strategies.js":"./src/pages/strategies.js?v=2e1bc44a","./src/pages/teamrows.js":"./src/pages/teamrows.js?v=2e1bc44a","./src/pairids.js":"./src/pairids.js?v=2e1bc44a","./src/pairmap.js":"./src/pairmap.js?v=2e1bc44a","./src/particles.js":"./src/particles.js?v=2e1bc44a","./src/push.js":"./src/push.js?v=2e1bc44a","./src/ranking.js":"./src/ranking.js?v=2e1bc44a","./src/rules.js":"./src/rules.js?v=2e1bc44a","./src/sheet.js":"./src/sheet.js?v=2e1bc44a","./src/squads.js":"./src/squads.js?v=2e1bc44a","./src/stats.js":"./src/stats.js?v=2e1bc44a","./src/time.js":"./src/time.js?v=2e1bc44a","./src/tracker-format.js":"./src/tracker-format.js?v=2e1bc44a","./src/tracker.js":"./src/tracker.js?v=2e1bc44a"}}</script><!--/importmap-->
+  <script src="config.js?v=2e1bc44a"></script>
+  <script type="module" src="src/main.js?v=2e1bc44a"></script>
+</body>
+</html>
